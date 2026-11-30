@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home</title>
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Main navigation">
+    <a href="aboutme.html">About Me</a>
+    <a href="portfolio.html">Portfolio</a>
+  </nav>
+  <section class="intro-row" aria-label="About me">
+    <p class="paragraph-placeholder">My name is Jazlyn Boylen, I'm 19 and a graphic designer! My hobbies are diamond painting, streaming video games, and writing short stories! I have 3 dogs named Scout, Trixie, and Bluebell, and 5 cats named Summer, Thunder, Raven, Calypso, and Theodore.</p>
+    <img class="small-photo" src="images/IMG_3931.JPG" alt="Photo of me">
+  </section>
+  <img class="photo-placeholder" src="images/IMG_4105.JPG" alt="Photo">
+  <section class="contact-card" id="contact" aria-label="Contact information">
+    <p>starlightnb15@gmail.com</p>
+    <p>(720) 327 - 1811</p>
+  </section>
+  <div class="glow-layer" aria-hidden="true"></div>
+  <script>
+    const bio = document.querySelector('.paragraph-placeholder');
+    if (bio) {
+      function fitBio() {
+        bio.style.fontSize = '';
+        let minSize = 8;
+        let maxSize = parseFloat(getComputedStyle(bio).fontSize);
+
+        for (let i = 0; i < 12; i++) {
+          const size = (minSize + maxSize) / 2;
+          bio.style.fontSize = `${size}px`;
+          if (bio.scrollHeight <= bio.clientHeight) {
+            minSize = size;
+          } else {
+            maxSize = size;
+          }
+        }
+
+        bio.style.fontSize = `${minSize}px`;
+      }
+
+      fitBio();
+      window.addEventListener('resize', fitBio);
+    }
+  </script>
+  <script>
+    (() => {
+      const layer = document.querySelector('.glow-layer');
+      if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const randomBetween = (min, max) => min + Math.random() * (max - min);
+      const randomPoint = () => ({
+        x: randomBetween(0, window.innerWidth),
+        y: randomBetween(0, window.innerHeight)
+      });
+
+      function addEffect(className) {
+        const effect = document.createElement('span');
+        const point = randomPoint();
+        effect.className = className;
+        effect.style.left = `${point.x}px`;
+        effect.style.top = `${point.y}px`;
+
+        if (className === 'glow') {
+          const size = randomBetween(90, 230);
+          effect.style.width = `${size}px`;
+          effect.style.height = `${size}px`;
+        } else {
+          effect.style.width = `${randomBetween(70, 190)}px`;
+          effect.style.setProperty('--angle', `${randomBetween(-70, 70)}deg`);
+        }
+
+        effect.addEventListener('animationend', () => effect.remove(), { once: true });
+        layer.append(effect);
+      }
+
+      function schedule(className, minDelay, maxDelay) {
+        window.setTimeout(() => {
+          addEffect(className);
+          schedule(className, minDelay, maxDelay);
+        }, randomBetween(minDelay, maxDelay));
+      }
+
+      schedule('glow', 450, 1600);
+      schedule('streak', 800, 2400);
+    })();
+  </script>
+</body>
+</html>

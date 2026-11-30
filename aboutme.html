@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Me</title>
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body class="about-page">
+  <nav class="top-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+  </nav>
+  <section class="feature" aria-label="Featured picture and text">
+    <div class="feature-card">
+      <img class="feature-image" src="images/IMG_3750.JPG" alt="Photo of Jazzy">
+      <div class="feature-text">
+        <p>I'm Jazzy! I'm a college student currently studying graphic design. I'm nonbinary and bisexual, and I make social media content about gender expression and identity. I mostly write horror short stories, but every once in a while I'll write a fantasy settings. Most of my designs have colorful themes as I try to bring lots of color into my self expression. I'm an animal lover and my favorite animal is a stoat because they change colors with the seasons.</p>
+      </div>
+    </div>
+    <div class="feature-card feature-card-text-only">
+      <div class="feature-text">
+        <p>Some of my favorite things to do are streaming video games such as Minecraft, House Flipper, and short horror games. I love writing horror stories and designing beautiful images and graphics. I also enjoy doing diamond paintings and creating custom diamond paintings to do. Some of my art is also throught self expression on my body. I'm goth and i love dying my hair fun colors, getting tattoos, and new piercings.</p>
+      </div>
+    </div>
+  </section>
+  <section class="contact-card" id="contact" aria-label="Contact information">
+    <p>starlightnb15@gmail.com</p>
+    <p>(720) 327 - 1811</p>
+  </section>
+  <div class="glow-layer" aria-hidden="true"></div>
+  <script>
+    const featureCards = [...document.querySelectorAll('.feature-card')];
+    const referenceImage = document.querySelector('.feature-image');
+
+    function fitFeatureText(card) {
+      const featureText = card.querySelector('.feature-text');
+      const paragraph = featureText?.querySelector('p');
+      const imageBounds = referenceImage?.getBoundingClientRect();
+      if (!featureText || !paragraph || !imageBounds?.width || !imageBounds.height) return;
+
+      featureText.style.width = card.classList.contains('feature-card-text-only')
+        ? ''
+        : `${imageBounds.width}px`;
+      featureText.style.height = `${imageBounds.height}px`;
+      paragraph.style.fontSize = '18px';
+
+      const styles = getComputedStyle(featureText);
+      const availableHeight = featureText.clientHeight
+        - parseFloat(styles.paddingTop)
+        - parseFloat(styles.paddingBottom);
+      const availableWidth = featureText.clientWidth
+        - parseFloat(styles.paddingLeft)
+        - parseFloat(styles.paddingRight);
+      let minSize = 5;
+      let maxSize = 18;
+
+      for (let i = 0; i < 12; i++) {
+        const size = (minSize + maxSize) / 2;
+        paragraph.style.fontSize = `${size}px`;
+        if (
+          paragraph.scrollHeight <= availableHeight
+          && paragraph.scrollWidth <= availableWidth
+        ) {
+          minSize = size;
+        } else {
+          maxSize = size;
+        }
+      }
+
+      paragraph.style.fontSize = `${minSize}px`;
+    }
+
+    function fitAllFeatureText() {
+      featureCards.forEach(fitFeatureText);
+    }
+
+    window.addEventListener('load', fitAllFeatureText);
+    window.addEventListener('resize', fitAllFeatureText);
+    referenceImage?.addEventListener('load', fitAllFeatureText);
+    if ('ResizeObserver' in window && referenceImage) {
+      new ResizeObserver(fitAllFeatureText).observe(referenceImage);
+    }
+    fitAllFeatureText();
+  </script>
+  <script>
+    (() => {
+      const layer = document.querySelector('.glow-layer');
+      if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const randomBetween = (min, max) => min + Math.random() * (max - min);
+      const randomPoint = () => ({
+        x: randomBetween(0, window.innerWidth),
+        y: randomBetween(0, window.innerHeight)
+      });
+
+      function addEffect(className) {
+        const effect = document.createElement('span');
+        const point = randomPoint();
+        effect.className = className;
+        effect.style.left = `${point.x}px`;
+        effect.style.top = `${point.y}px`;
+
+        if (className === 'glow') {
+          const size = randomBetween(90, 230);
+          effect.style.width = `${size}px`;
+          effect.style.height = `${size}px`;
+        } else {
+          effect.style.width = `${randomBetween(70, 190)}px`;
+          effect.style.setProperty('--angle', `${randomBetween(-70, 70)}deg`);
+        }
+
+        effect.addEventListener('animationend', () => effect.remove(), { once: true });
+        layer.append(effect);
+      }
+
+      function schedule(className, minDelay, maxDelay) {
+        window.setTimeout(() => {
+          addEffect(className);
+          schedule(className, minDelay, maxDelay);
+        }, randomBetween(minDelay, maxDelay));
+      }
+
+      schedule('glow', 450, 1600);
+      schedule('streak', 800, 2400);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body class="portfolio-page">
+  <nav class="top-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="aboutme.html">About Me</a>
+  </nav>
+  <main class="portfolio-grid" aria-label="Project showcase">
+    <article class="project-box">
+      <img class="project-box-image" src="images/IMG_3702.jpeg" alt="Project One artwork">
+      <div class="project-box-copy"><h2>Pokemon Showcase</h2><p>This project is a showcase of my favorite Pokemon, the Eexeelutions, and its made using Adobe Illustrator.</p></div>
+    </article>
+    <article class="project-box">
+      <img class="project-box-image" src="images/IMG_3708.jpeg" alt="Project Two artwork">
+      <div class="project-box-copy"><h2>Quote Art</h2><p>This is a simple quote art piece I created to showcase my favorite inspirational quote. It's made using Adobe Illustrator.</p></div>
+    </article>
+    <article class="project-box">
+      <img class="project-box-image" src="images/IMG_4320.JPG" alt="Project Three artwork">
+      <div class="project-box-copy"><h2>Rose tattoo</h2><p>This is a tattoo design I created for myself that I intend to expand upon. I hand drew it.</p></div>
+    </article>
+    <article class="project-box">
+      <img class="project-box-image" src="images/IMG_3489.JPG" alt="Project Four artwork">
+      <div class="project-box-copy"><h2>Hydrengea Diamond Painting</h2><p>This is a diamond painting I did because hydrengeas are my favorite flowers!</p></div>
+    </article>
+  </main>
+  <section class="contact-card" id="contact" aria-label="Contact information">
+    <p>starlightnb15@gmail.com</p>
+    <p>(720) 327 - 1811</p>
+  </section>
+  <div class="glow-layer" aria-hidden="true"></div>
+  <script>
+    (() => {
+      const layer = document.querySelector('.glow-layer');
+      if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const randomBetween = (min, max) => min + Math.random() * (max - min);
+      const randomPoint = () => ({
+        x: randomBetween(0, window.innerWidth),
+        y: randomBetween(0, window.innerHeight)
+      });
+
+      function addEffect(className) {
+        const effect = document.createElement('span');
+        const point = randomPoint();
+        effect.className = className;
+        effect.style.left = `${point.x}px`;
+        effect.style.top = `${point.y}px`;
+
+        if (className === 'glow') {
+          const size = randomBetween(90, 230);
+          effect.style.width = `${size}px`;
+          effect.style.height = `${size}px`;
+        } else {
+          effect.style.width = `${randomBetween(70, 190)}px`;
+          effect.style.setProperty('--angle', `${randomBetween(-70, 70)}deg`);
+        }
+
+        effect.addEventListener('animationend', () => effect.remove(), { once: true });
+        layer.append(effect);
+      }
+
+      function schedule(className, minDelay, maxDelay) {
+        window.setTimeout(() => {
+          addEffect(className);
+          schedule(className, minDelay, maxDelay);
+        }, randomBetween(minDelay, maxDelay));
+      }
+
+      schedule('glow', 450, 1600);
+      schedule('streak', 800, 2400);
+    })();
+  </script>
+</body>
+</html>
